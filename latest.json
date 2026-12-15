@@ -1,0 +1,26 @@
+{
+ "ios": {
+  "url": "https://webdroonix.github.io/orbita-wydania/Orbita.ipa?v=30",
+  "build": 30,
+  "version": "1.0.30"
+ },
+ "version": "1.0.31",
+ "build": 31,
+ "notes": "Linux - motyw Orbita dla GNOME w ustawieniach, ikona bez tła",
+ "date": "2026-12-15T11:01:48Z",
+ "windows": {
+  "url": "https://webdroonix.github.io/orbita-wydania/Orbita-Setup.exe?v=30",
+  "build": 30,
+  "version": "1.0.30"
+ },
+ "android": {
+  "url": "https://webdroonix.github.io/orbita-wydania/Orbita.apk?v=30",
+  "build": 30,
+  "version": "1.0.30"
+ },
+ "linux": {
+  "url": "https://webdroonix.github.io/orbita-wydania/linux/Orbita-x86_64.AppImage?v=31",
+  "build": 31,
+  "version": "1.0.31"
+ }
+}

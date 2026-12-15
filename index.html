@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbita — Twój dom, komputer, stream i Zofia w jednej aplikacji</title>
+<meta name="description" content="Orbita od Webdroonix: Home Assistant, Stream Deck dla OBS, asystentka Zofia i zdalny pulpit. Windows, Android, iPhone.">
+<meta property="og:title" content="Orbita">
+<meta property="og:description" content="Twój dom, komputer, stream i Zofia w jednej aplikacji.">
+<meta property="og:image" content="zrzuty/komputer-1-start.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#05060F;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#F1F2FF;--muted:#9AA0C4;--violet:#8B5CF6;--cyan:#22D3EE;--pink:#E879F9;--red:#FF3B5C;--gold:#FFC83D;--green:#3DDC84}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.aurora{position:fixed;inset:-20%;z-index:-2;background:
+ radial-gradient(40% 35% at 15% 15%,rgba(139,92,246,.45),transparent 70%),
+ radial-gradient(35% 30% at 90% 20%,rgba(34,211,238,.32),transparent 70%),
+ radial-gradient(45% 40% at 70% 100%,rgba(232,121,249,.32),transparent 70%);
+ animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(3%,-2%) rotate(3deg)}}
+/* garland */
+.garland{position:fixed;top:0;left:0;right:0;height:34px;z-index:20;pointer-events:none}
+.garland svg{width:100%;height:100%}
+.bulb{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}50%{opacity:.35;filter:none}}
+/* snow */
+#snow{position:fixed;inset:0;z-index:15;pointer-events:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{padding:80px 0 40px;text-align:center;position:relative}
+.logo{width:116px;height:116px;border-radius:30px;box-shadow:0 0 60px rgba(139,92,246,.55);position:relative}
+.logo-box{display:inline-block;position:relative}
+.hat{position:absolute;top:-38px;right:-30px;width:78px;transform:rotate(14deg)}
+h1{font-size:clamp(44px,8vw,84px);margin:22px 0 6px;letter-spacing:-2px;line-height:1;
+ background:linear-gradient(90deg,#fff,#c4b5fd 40%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.4vw,22px);color:var(--muted);max-width:720px;margin:0 auto}
+.xmas{display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:7px 16px;border-radius:99px;
+ background:rgba(255,59,92,.14);border:1px solid rgba(255,59,92,.4);color:#ffd1d9;font-weight:600;font-size:14px}
+.dl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:34px 0 10px}
+.btn{display:flex;align-items:center;gap:12px;padding:15px 24px;border-radius:18px;text-decoration:none;font-weight:700;
+ background:linear-gradient(135deg,var(--violet),#6d28d9);box-shadow:0 12px 40px -12px rgba(139,92,246,.9);transition:transform .2s,box-shadow .2s;min-width:220px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 50px -12px rgba(139,92,246,1)}
+.btn.alt{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.btn svg{width:26px;height:26px;flex:none}
+.btn small{display:block;font-weight:500;opacity:.75;font-size:12px}
+.ver{color:var(--muted);font-size:13px}
+.beta{display:inline-block;vertical-align:super;margin-left:10px;padding:4px 10px;border-radius:999px;font-size:14px;letter-spacing:1px;font-weight:700;color:#0b0f2e;background:linear-gradient(90deg,#22d3ee,#e879f9)}
+/* screenshots */
+.stage{display:flex;gap:34px;justify-content:center;align-items:flex-end;margin:56px 0 30px;flex-wrap:wrap}
+.laptop{width:min(820px,100%);border-radius:18px;padding:12px 12px 16px;background:linear-gradient(#1b1d33,#0d0f20);border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 80px -30px rgba(139,92,246,.6)}
+.laptop img{width:100%;display:block;border-radius:8px}
+.phone{width:250px;border-radius:44px;padding:10px;background:#0b0c18;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 80px -30px rgba(34,211,238,.5)}
+.phone img{width:100%;display:block;border-radius:34px}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+section{padding:60px 0}
+h2{font-size:clamp(30px,4.5vw,44px);letter-spacing:-1px;margin:0 0 8px;text-align:center}
+.sub{color:var(--muted);text-align:center;margin:0 auto 34px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{position:relative;padding:24px;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid var(--line);backdrop-filter:blur(16px);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.6)}
+.card::before{content:"";position:absolute;top:-7px;left:18px;right:18px;height:12px;border-radius:12px 12px 6px 6px;background:#fff;opacity:.92;
+ -webkit-mask:radial-gradient(9px 7px at 10px 7px,#000 98%,transparent) 0 0/20px 12px repeat-x,linear-gradient(#000,#000) 0 6px/100% 6px no-repeat;
+ mask:radial-gradient(9px 7px at 10px 7px,#000 98%,transparent) 0 0/20px 12px repeat-x,linear-gradient(#000,#000) 0 6px/100% 6px no-repeat}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.gallery img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;counter-reset:s}
+.step h3{display:flex;gap:10px;align-items:center}
+.step code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:7px;font-size:13px}
+.cmd{display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto 18px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.cmd code{flex:1;overflow-x:auto;white-space:nowrap;font-size:14px}
+.cmd button{flex:none;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#8b5cf6,#22d3ee);cursor:pointer}
+.pk{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pk a{padding:9px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;font-size:14px}
+.pk a small{opacity:.65}
+footer{padding:50px 0 70px;text-align:center;color:var(--muted);font-size:14px}
+footer b{color:var(--text)}
+.drift{position:fixed;left:0;right:0;bottom:0;height:26px;z-index:16;pointer-events:none}
+@media (max-width:700px){.hat{width:60px;top:-30px;right:-22px}.btn{min-width:0;width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<div class="garland" id="garland"></div>
+<canvas id="snow"></canvas>
+<svg class="drift" viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0 26V14C80 4 160 18 260 10S420 2 520 12 700 20 800 9 980 4 1080 13 1160 8 1200 10V26Z" fill="#eef4ff" opacity=".92"/></svg>
+
+<header class="wrap">
+  <div class="logo-box">
+    <img class="logo" src="icon.png" alt="Logo Orbity">
+    <svg class="hat" viewBox="0 0 100 80"><path d="M8 62Q30 4 78 10 70 36 92 62Z" fill="#E11D48"/><path d="M8 62Q30 4 78 10 74 20 60 22 40 30 30 62Z" fill="#FF4D6D" opacity=".6"/><rect x="0" y="56" width="100" height="20" rx="10" fill="#fff"/><circle cx="80" cy="11" r="10" fill="#fff"/></svg>
+  </div>
+  <h1>Orbita<span class="beta">BETA</span></h1>
+  <p class="lead">Twój dom, komputer, stream i Zofia w&nbsp;jednej aplikacji. Szybka, piękna i&nbsp;Twoja.</p>
+  <div class="xmas">🎄 Do Wigilii 9 dni</div>
+  <div class="dl"><a class="btn" href="https://webdroonix.github.io/orbita-wydania/Orbita-Setup.exe?v=30"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zM11 4.3 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg><span>Pobierz na Windows<small>wersja 1.0.30</small></span></a><a class="btn alt" href="https://webdroonix.github.io/orbita-wydania/Orbita.apk?v=30"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 9h12v8a1 1 0 0 1-1 1h-1v3h-2v-3h-4v3H8v-3H7a1 1 0 0 1-1-1zM4 9h1.5v7H4zM18.5 9H20v7h-1.5zM7.5 4.5l-1-1.5.8-.5 1.1 1.6A7 7 0 0 1 12 3.5a7 7 0 0 1 3.6.6l1.1-1.6.8.5-1 1.5A5.5 5.5 0 0 1 18 8H6a5.5 5.5 0 0 1 1.5-3.5zM9.5 6a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4zm5 0a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4z"/></svg><span>Pobierz na Androida<small>wersja 1.0.30</small></span></a><a class="btn alt" href="https://webdroonix.github.io/orbita-wydania/Orbita.ipa?v=30"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6a4.3 4.3 0 0 0-3.4-1.8c-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.5-3.6zM14.2 5.6A4 4 0 0 0 15.1 2.6a4.2 4.2 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.9 3.5 3.5 0 0 0 2.8-1.3z"/></svg><span>Pobierz na iPhone<small>wersja 1.0.30</small></span></a><a class="btn alt" href="#linux"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.3.3 2.2-.4 3.4-.9 1.5-2.6 3.6-2.6 6.2 0 .9.2 1.6.5 2.2-.9.4-1.9.6-1.9 1.5 0 1 1.5 1.2 3 1.6 1.2.3 2 .5 2.6.5.8 0 1.2-.5 1.4-.9h1.9c.2.4.6.9 1.4.9.6 0 1.4-.2 2.6-.5 1.5-.4 3-.6 3-1.6 0-.9-1-1.1-1.9-1.5.3-.6.5-1.3.5-2.2 0-2.6-1.7-4.7-2.6-6.2-.7-1.2-.4-2.1-.4-3.4C15.6 3.9 14.2 2 12 2zm-1.6 4.1c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1zm3.2 0c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1zM12 9.3c.9 0 2 .6 2 1.1 0 .4-1.1 1-2 1s-2-.6-2-1c0-.5 1.1-1.1 2-1.1z"/></svg><span>Pobierz na Linuxa<small>wersja 1.0.31</small></span></a></div>
+  <div class="ver">Wersja 1.0.31 · aktualizuje się sama · 2026-12-15</div>
+  <div class="stage">
+    <div class="laptop float"><img src="zrzuty/komputer-1-start.png" alt="Orbita na komputerze"></div>
+    <div class="phone float" style="animation-delay:-3s"><img src="zrzuty/telefon-1-start.png" alt="Orbita na telefonie"></div>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2>Wszystko, czego potrzebujesz</h2>
+  <p class="sub">Jedna aplikacja zamiast pięciu. Działa na komputerze, telefonie z Androidem i iPhonie.</p>
+  <div class="grid">
+    <div class="card"><div class="ico" style="background:rgba(139,92,246,.18)">🏠</div><h3>Dom na żywo</h3><p>Home Assistant w czasie rzeczywistym: światła, lampa Miecz z kolorami, piec, rachunki za prąd i gaz, kalendarz i szkoła.</p></div>
+    <div class="card"><div class="ico" style="background:rgba(34,211,238,.18)">🎛️</div><h3>Stream Deck</h3><p>Start transmisji, nagrywanie, replay i donaty jednym stuknięciem. Łączy się z OBS bezpośrednio, bez pośredników.</p></div>
+    <div class="card"><div class="ico" style="background:rgba(232,121,249,.18)">🎙️</div><h3>Zofia</h3><p>Asystentka głosowa: zapytaj o pogodę, plan lekcji albo każ coś włączyć. Może też odpowiadać na głośnikach Nest.</p></div>
+    <div class="card"><div class="ico" style="background:rgba(61,220,132,.18)">🖥️</div><h3>Zdalny pulpit</h3><p>Podgląd i sterowanie komputerami w domu jak w AnyDesku. Wysyłanie plików, multimedia, bateria, zabezpieczone PIN-em.</p></div>
+    <div class="card"><div class="ico" style="background:rgba(255,200,61,.18)">🔔</div><h3>Powiadomienia</h3><p>Alarm gazu, zastępstwa w szkole, nowe donaty, Grażyna, serwery. Na komputerze dymek w rogu jak w Discordzie.</p></div>
+    <div class="card"><div class="ico" style="background:rgba(255,59,92,.18)">🔒</div><h3>Bezpieczna</h3><p>Logowanie kontem Home Assistant, tokeny w pęku kluczy systemu, Face ID lub odcisk palca i PIN.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Zobacz ją w akcji</h2>
+  <p class="sub">Prawdziwe ekrany z aplikacji. W grudniu Orbita sama się stroi: śnieg, lampki, bombki i choinka.</p>
+  <div class="gallery"><img src="zrzuty/komputer-3-deck.png" alt="Orbita — komputer 3 deck" loading="lazy"><img src="zrzuty/telefon-3-deck.png" alt="Orbita — telefon 3 deck" loading="lazy"><img src="zrzuty/telefon-4-zofia.png" alt="Orbita — telefon 4 zofia" loading="lazy"></div>
+</section>
+
+<section class="wrap">
+  <h2>Instalacja w minutę</h2>
+  <p class="sub">Bez sklepów i bez kont. Pobierz i gotowe.</p>
+  <div class="steps">
+    <div class="card step"><h3>🪟 Windows</h3><p>Uruchom <code>Orbita-Setup.exe</code>. Instaluje się bez pytań, jak Discord, zamieszka obok zegara i sama się aktualizuje.</p></div>
+    <div class="card step"><h3>🤖 Android</h3><p>Pobierz <code>Orbita.apk</code> i zezwól na instalację z przeglądarki. Nowe wersje Orbita zaproponuje sama.</p></div>
+    <div class="card step"><h3>🍎 iPhone</h3><p>Pobierz <code>Orbita.ipa</code> na komputer i zainstaluj przez 3uTools (podpisanie własnym Apple ID).</p></div>
+  </div>
+</section>
+<section class="wrap" id="linux"><h2>🐧 Linux</h2><p class="sub">Jedna komenda w terminalu. Instalator sam rozpozna dystrybucję (Ubuntu, Mint, Debian, Fedora, openSUSE, Arch, Manjaro i inne) i doda Orbitę do menu.</p><div class="cmd"><code id="cmd">curl -fsSL https://webdroonix.github.io/orbita-wydania/linux/instaluj.sh | sh</code><button onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Skopiowano'">Kopiuj</button></div><p class="sub">Albo pobierz paczkę ręcznie (wersja 1.0.31, komputery x86_64):</p><div class="pk"><a href="linux/Orbita-x86_64.AppImage?v=31"><b>AppImage</b> <small>każda dystrybucja, sama się aktualizuje</small></a><a href="linux/orbita_amd64.deb?v=31"><b>.deb</b> <small>Ubuntu, Mint, Debian, Pop!_OS</small></a><a href="linux/orbita.x86_64.rpm?v=31"><b>.rpm</b> <small>Fedora, openSUSE</small></a><a href="linux/orbita-x86_64.pkg.tar.zst?v=31"><b>Arch</b> <small>Arch, Manjaro, EndeavourOS</small></a><a href="linux/Orbita-linux-x64.tar.gz?v=31"><b>tar.gz</b> <small>zwykły folder</small></a></div></section>
+
+<footer class="wrap">
+  <b>Orbita</b> (beta) · © 2026 Webdroonix. Wszelkie prawa zastrzeżone.<br>
+  Kod jest jawny: <a href="https://github.com/Webdroonix/orbita-kod">github.com/Webdroonix/orbita-kod</a> — możesz sprawdzić, co dokładnie robi aplikacja.<br>
+  Wesołych Świąt i szczęśliwego Nowego Roku ✨
+</footer>
+
+<script>
+// garland: bulbs along soft swags
+(function(){
+  const g=document.getElementById('garland'),w=innerWidth,n=Math.ceil(w/26),cols=['#FF3B5C','#FFC83D','#3DDC84','#38BDF8','#E879F9','#FF8A3D'];
+  const sw=Math.max(3,Math.round(w/280)),y=x=>3+18*Math.sin(Math.PI*((x%(w/sw))/(w/sw)));
+  let p='M0 '+y(0);for(let x=4;x<=w;x+=4)p+=' L'+x+' '+y(x).toFixed(1);
+  let s='<svg viewBox="0 0 '+w+' 34"><path d="'+p+'" stroke="#14532D" stroke-width="2.4" fill="none"/>';
+  for(let i=0;i<n;i++){const x=10+i*26,c=cols[i%6];s+='<ellipse class="bulb" cx="'+x+'" cy="'+(y(x)+7)+'" rx="3.6" ry="5" fill="'+c+'" style="color:'+c+';animation-delay:'+(-(i*.18)%1.6).toFixed(2)+'s"/>'}
+  g.innerHTML=s+'</svg>';
+})();
+// snow
+(function(){
+  const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,f=[];
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();addEventListener('resize',size);
+  const N=innerWidth<700?120:260;
+  for(let i=0;i<N;i++)f.push({x:Math.random(),y:Math.random(),d:Math.random(),p:Math.random()*6.28});
+  let t0=performance.now();
+  (function frame(t){const s=(t-t0)/1000;x.clearRect(0,0,W,H);
+    for(const k of f){const sp=14+k.d*46,y=(k.y*(H+40)+s*sp)%(H+40)-20,xx=(k.x*W+Math.sin(s*(.4+k.d*.6)+k.p)*(8+k.d*22)+W)%W;
+      x.fillStyle='rgba(255,255,255,'+(.25+k.d*.55)+')';x.beginPath();x.arc(xx,y,.8+k.d*2.6,0,6.283);x.fill()}
+    requestAnimationFrame(frame)})(t0);
+})();
+</script>
+</body>
+</html>
