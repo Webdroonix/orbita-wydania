@@ -44,4 +44,4 @@ Najnowsza wersja: [`latest.json`](https://webdroonix.github.io/orbita-wydania/la
 ---
 
 To repozytorium zawiera wyłącznie gotowe wersje aplikacji. Kod źródłowy jest prywatny.
-**© 2026 Webdroonix. Wszelkie prawa zastrzeżone.** Kopiowanie, rozpowszechnianie i modyfikowanie bez zgody autora jest zabronione.
+**© 2026–2027 Webdroonix. Wszelkie prawa zastrzeżone.** Kopiowanie, rozpowszechnianie i modyfikowanie bez zgody autora jest zabronione.
